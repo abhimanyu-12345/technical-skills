@@ -1,0 +1,46 @@
+QUESTION 2--- Given N array elements, count number of equilibrium index an index is said to be equilibrium index of sum of all elements left of the ith index = sum of all elements.
+EXAMPLE ----- arr = [1, 3, 5, 2, 2]
+OBSERVATION -- Calculate total sum of the array.
+               Initialize leftSum = 0
+               Traverse the array:
+               Subtract current element from totalSum → this becomes rightSum
+               If leftSum == rightSum, it's an equilibrium index
+               Add current element to leftSum
+PSEUDOCODE --- START
+READ array arr of size N
+totalSum ← 0
+FOR each element in arr
+    totalSum ← totalSum + element
+END FOR
+leftSum ← 0
+count ← 0
+FOR i ← 0 to N-1
+    totalSum ← totalSum - arr[i]      
+    IF leftSum = totalSum THEN
+        count ← count + 1
+    END IF
+    leftSum ← leftSum + arr[i]
+END FOR
+PRINT count
+STOP
+SOURCE CODE-- public class EquilibriumIndexCount {
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 5, 2, 2};
+        int totalSum = 0;
+        for (int num : arr) {
+            totalSum += num;
+        }
+        int leftSum = 0;
+        int count = 0;
+        for (int i = 0; i < arr.length; i++) {
+            totalSum -= arr[i]; // right sum
+            if (leftSum == totalSum) {
+                count++;
+            }
+            leftSum += arr[i];
+        }
+        System.out.println("Number of Equilibrium Indices: " + count);
+    }
+}
+
+
